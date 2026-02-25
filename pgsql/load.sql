@@ -1,0 +1,12 @@
+-- \copy "User" FROM '../data/users.csv' CSV HEADER  -- Removed
+-- \copy "Album" FROM '../data/album.csv' CSV HEADER
+-- \copy "Song" FROM '../data/song.csv' CSV HEADER
+-- \copy "Artist" FROM '../data/artist.csv' CSV HEADER
+-- \copy "AlbumArtist" FROM '../data/artist_album.csv' CSV HEADER
+-- \copy "SongArtist" FROM '../data/song_artist.csv' CSV HEADER
+-- \copy "SongAlbum" FROM '../data/song_album.csv' CSV HEADER
+-- \copy "ArtistGenre" FROM '../data/artist_genre.csv' CSV HEADER
+-- \copy "SongGenre" FROM '../data/song_genre.csv' CSV HEADER
+-- \copy "Popularity" FROM '../data/popularity.csv' CSV HEADER
+-- \copy "PlayLog" FROM '../data/playlog.csv' CSV HEADER
+-- \copy "MonthlyReport" FROM '../data/monthlyreport.csv' CSV HEADER

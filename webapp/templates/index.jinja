@@ -1,0 +1,130 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+
+<style>
+    /* Same styles as before */
+    body, html, .content, .container, .appbuilder, .page, .list-group-item {
+        background: #2a2424 !important;
+        color: #fff !important;
+    }
+    
+    .navbar,
+    .navbar-inverse,
+    .navbar-inverse .navbar-collapse {
+        background: #2a2424 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    .navbar-inverse .navbar-brand {
+        color: #1DB954 !important;
+        font-weight: 700 !important;
+        text-shadow: 0 0 6px rgba(29,185,84,0.45);
+    }
+    
+    .navbar-inverse .navbar-nav > li > a {
+        color: #1DB954 !important;
+        font-weight: 600 !important;
+    }
+    
+    .hero {
+        text-align: center;
+        padding: 25px 40px;
+        background: #2a2424;
+        color: #fff;
+    }
+    
+    .hero-logo {
+        width: 160px;
+        height: auto;
+        margin-bottom: 35px;
+        filter: drop-shadow(0px 0px 12px #1DB95460);
+    }
+    
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    
+    .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        color: #cccccc;
+        line-height: 1.5;
+    }
+    
+    .cta-btn {
+        background-color: #1DB954;
+        color: #000;
+        padding: 4px 2px;
+        border-radius: 28px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: background 0.3s, transform 0.2s;
+        display: inline-block;
+    }
+    
+    .cta-btn:hover {
+        background-color: #1ed760;
+        transform: scale(1.04);
+    }
+    
+    .steps {
+        margin-top: 70px;
+        text-align: center;
+    }
+    
+    .steps h2 {
+        color: #fff;
+        margin-bottom: 4px;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+    
+    .step {
+        margin: 15px auto;
+        max-width: 500px;
+        font-size: 1.1rem;
+        color: #ddd;
+        line-height: 1.4;
+    }
+    
+    .highlight {
+        color: #1DB954;
+        font-weight: 600;
+    }
+</style>
+
+<div class="hero">
+    <img src="{{ url_for('static', filename='Wrapped_Logo2.png') }}" alt="Monthly Wrapped Logo" class="hero-logo">
+
+    <h1>Your Music. Your Month. Wrapped.</h1>
+
+    <p>
+        See monthly listening trends — top artists, tracks, moods, and more.<br>
+        Stop waiting until December. Wrapped is now <strong>monthly</strong>.
+    </p>
+
+    <a href="/upload" style="color:#000000;" class="cta-btn">Upload Spotify Data</a>
+
+    <div style="margin-top: 15px; font-size: 0.9rem; color: #888;">
+        No signup required • We never store your data
+    </div>
+</div>
+
+<div class="steps">
+    <h2>How It Works</h2>
+
+    <div class="step"><span class="highlight">1.</span> Upload your Spotify data export.</div>
+    <div class="step"><span class="highlight">2.</span> We analyze your listening history (nothing stored permanently).</div>
+    <div class="step"><span class="highlight">3.</span> View your Monthly Wrapped — see your top songs, artists, and albums.</div>
+</div>
+
+<p style="text-align:center; margin-top:50px;">
+    <a href="about" style="color:#1DB954; text-decoration: none; margin: 0 20px; font-weight: 600; transition: color 0.3s;" onmouseover="this.style.color='#1ed760'" onmouseout="this.style.color='#1DB954'">About MonthlyWrapped</a>
+</p>
+
+{% endblock %}

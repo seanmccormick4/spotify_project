@@ -1,0 +1,231 @@
+{% extends "appbuilder/base.html" %}
+{% block content %}
+
+<style>
+
+    .full-screen-element { 
+        width: 100vw;
+        height: 100vh;
+    }
+
+    /* Global dark background + white text */
+    body, html, .content, .container, .appbuilder, .page, .list-group-item {
+        background: #2a2424 !important;
+        color: #fff !important;
+    }
+    .list-group-item {
+        border: none !important;
+    }
+
+    /* ----- NAVBAR & MENUS ----- */
+
+    /* Navbar background */
+    .navbar,
+    .navbar-inverse,
+    .navbar-inverse .navbar-collapse {
+        background: #2a2424 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Brand text ("Monthly Wrapped") */
+    .navbar-inverse .navbar-brand,
+    .navbar-inverse .navbar-brand:link,
+    .navbar-inverse .navbar-brand:visited {
+        color: #1DB954 !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        text-shadow: 0 0 6px rgba(29,185,84,0.45);
+    }
+
+    .navbar-inverse .navbar-brand:hover {
+        color: #1ed760 !important;
+    }
+
+    /* Top-level nav links (Security, Rankings, Analytics, etc., AND Login) */
+    .navbar-inverse .navbar-nav > li > a,
+    .navbar-inverse .navbar-nav > li > a:link,
+    .navbar-inverse .navbar-nav > li > a:visited {
+        color: #1DB954 !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+    }
+
+    .navbar-inverse .navbar-nav > li > a:hover,
+    .navbar-inverse .navbar-nav > li.open > a,
+    .navbar-inverse .navbar-nav > li.active > a {
+        color: #1ed760 !important;
+        background: #2a2424 !important;
+    }
+
+    /* Caret arrow beside dropdowns */
+    .navbar-inverse .navbar-nav > li > a .caret {
+        border-top-color: #1DB954 !important;
+        border-bottom-color: #1DB954 !important;
+    }
+    .navbar-inverse .navbar-nav > li > a:hover .caret,
+    .navbar-inverse .navbar-nav > li.open > a .caret {
+        border-top-color: #1ed760 !important;
+        border-bottom-color: #1ed760 !important;
+    }
+
+    /* Login link specifically (right side) */
+    .navbar .navbar-nav > li > a[href*="login"],
+    .navbar .navbar-right > li > a[href*="login"],
+    .navbar a.nav-link[href*="login"],
+    .navbar a[href="/login"],
+    .navbar a[href="/login/"] {
+        color: #1DB954 !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        text-shadow: 0 0 6px rgba(29,185,84,0.45);
+    }
+    .navbar .navbar-nav > li > a[href*="login"]:hover,
+    .navbar .navbar-right > li > a[href*="login"]:hover,
+    .navbar a.nav-link[href*="login"]:hover,
+    .navbar a[href="/login"]:hover,
+    .navbar a[href="/login/"]:hover {
+        color: #1ed760 !important;
+        text-decoration: none !important;
+    }
+
+    .navbar .navbar-brand a,
+    .navbar a[href="/"] {
+        color: #1DB954 !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        text-shadow: 0 0 6px rgba(29,185,84,0.45);
+    }
+
+    .navbar .navbar-brand a:hover,
+    .navbar a[href="/"]:hover {
+        color: #1ed760 !important;
+    }
+
+    /* Dropdown menu background + items */
+    .navbar-inverse .navbar-nav .dropdown-menu {
+        background: #2a2424 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .navbar-inverse .navbar-nav .dropdown-menu > li > a {
+        color: #1DB954 !important;
+        font-weight: 500 !important;
+    }
+
+    .navbar-inverse .navbar-nav .dropdown-menu > li > a:hover {
+        color: #1ed760 !important;
+        background: #2a2424 !important;
+    }
+
+    /* ----- HERO SECTION ----- */
+
+    .hero {
+        text-align: center;
+        padding: 25px 40px;
+        background: #2a2424;
+        color: #fff;
+        border-radius: 0;
+    }
+
+    .hero-logo {
+        width: 160px;
+        height: auto;
+        margin-bottom: 35px;
+        filter: drop-shadow(0px 0px 12px #1DB95460);
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        color: #cccccc;
+        line-height: 1.5;
+    }
+
+    .cta-btn {
+        background-color: #1DB954;
+        color: #000;
+        padding: 4px 2px;
+        border-radius: 28px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: background 0.3s, transform 0.2s;
+        display: inline-block;
+    }
+
+    .cta-btn:hover {
+        background-color: #1ed760;
+        transform: scale(1.04);
+    }
+
+    .steps {
+        margin-top: 70px;
+        text-align: center;
+    }
+
+    .steps h2 {
+        color: #fff;
+        margin-bottom: 4px;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    .step {
+        margin: 15px auto;
+        max-width: 500px;
+        font-size: 1.1rem;
+        color: #ddd;
+        line-height: 1.4;
+    }
+
+    .highlight {
+        color: #1DB954;
+        font-weight: 600;
+    }
+
+    /* Remove AppBuilder footer line */
+    hr, .footer, .layout-footer, .navbar-fixed-bottom {
+        border: none !important;
+        background: #2a2424 !important;
+        box-shadow: none !important;
+    }
+
+    /* Ensure no unwanted padding/margins at bottom */
+    body, html {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    h1 {
+        font-size: 2.4rem !important;
+        margin-top: 20px !important;
+        margin-bottom: 10px !important;
+    }
+
+    h2 {
+        font-size: 1.6rem !important;
+        margin-top: 15px !important;
+        margin-bottom: 8px !important;
+    }
+
+    h3 {
+        font-size: 1rem !important;
+        margin-top: 12px !important;
+        margin-bottom: 6px !important;
+    }
+
+</style>
+
+<div class="container" style="font-size: 13.8px;">
+  {{ content }}
+</div>
+{% endblock %}

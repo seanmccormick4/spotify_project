@@ -1,0 +1,121 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="page-header">
+        <i class="fa fa-pie-chart"></i> Genre Distribution
+    </h1>
+    
+    {% if has_data %}
+        <div class="row">
+            <div class="col-md-8">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Genre Distribution Pie Chart</h3>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="genreChart" style="max-height: 500px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Genre Statistics</h3>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Genre</th>
+                                    <th>Count</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in range(genres|length) %}
+                                <tr>
+                                    <td><strong>{{ genres[i] }}</strong></td>
+                                    <td>{{ counts[i] }}</td>
+                                    <td>{{ "%.1f"|format((counts[i] / total_songs) * 100) }}%</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <hr>
+                        <p class="text-muted">
+                            <strong>Total Genre Entries:</strong> {{ total_songs }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fa fa-info-circle"></i>
+            No genre data available yet. Upload your Spotify data to see genre distribution!
+        </div>
+    {% endif %}
+</div>
+
+{% if has_data %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    // Generate distinct colors for each genre
+    const colors = [
+        '#1DB954', '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+        '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF', '#4BC0C0',
+        '#FF9F40', '#FFCD56', '#36A2EB', '#9966FF', '#FF6384',
+        '#4BC0C0', '#C9CBCF', '#FF9F40', '#FFCD56', '#36A2EB'
+    ];
+    
+    const ctx = document.getElementById('genreChart').getContext('2d');
+    const genreChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: {{ genres | tojson }},
+            datasets: [{
+                data: {{ counts | tojson }},
+                backgroundColor: colors,
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        font: {
+                            size: 12
+                        },
+                        padding: 15
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.parsed || 0;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = ((value / total) * 100).toFixed(1);
+                            return label + ': ' + value + ' (' + percentage + '%)';
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+<style>
+    .panel-heading {
+        background-color: #f5f5f5;
+        border-bottom: 2px solid #1DB954;
+    }
+</style>
+{% endblock %}

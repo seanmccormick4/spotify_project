@@ -1,0 +1,24 @@
+{% extends "appbuilder/base.html" %}
+{% block content %}
+<div class="container" style="max-width:400px; margin-top:50px;">
+    <h3>Create an Account</h3>
+    <form method="POST">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input class="form-control" type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input class="form-control" type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="spotify_acc_link">Spotify Account Link:</label>
+            <input class="form-control" type="text" id="spotify_acc_link" name="spotify_acc_link">
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:10px;">Register</button>
+    </form>
+    <p style="margin-top:15px;">
+        Already have an account? <a href="/login">Sign in</a>
+    </p>
+</div>
+{% endblock %}

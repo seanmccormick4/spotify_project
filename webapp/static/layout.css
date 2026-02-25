@@ -1,0 +1,162 @@
+/* ============================================
+   GLOBAL DARK THEME
+   ============================================ */
+
+body, html {
+    background: #2a2424 !important;
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif;
+}
+
+/* Remove FAB list-item borders */
+.list-group-item {
+    background: #2a2424 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* Card / panel style overrides */
+.panel, .panel-body, .panel-heading {
+    background: #2a2424 !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+
+
+/* ============================================
+   TOP NAVBAR — NORMALIZED SIZE + GOOD SPACING
+   ============================================ */
+
+.navbar {
+    background: #2a2424 !important;
+    border-bottom: 2px solid #0f0 !important;
+}
+
+/* Brand (Monthly Wrapped) */
+.navbar-brand {
+    color: #00ff7f !important;
+    font-size: 20px !important;     /* reduced from 24px */
+    font-weight: 650 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+
+/* Navbar links */
+.navbar-nav > li > a {
+    color: #00ff7f !important;
+    font-size: 17.5px !important;   /* reduced from 20px */
+    font-weight: 550 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+
+/* Slight spacing between items */
+.navbar-nav > li {
+    margin-left: 6px !important;
+    margin-right: 6px !important;
+}
+
+/* Dropdown caret smaller */
+.navbar-nav > li > a .caret {
+    border-width: 5px !important;   /* reduced from 6px */
+    margin-left: 4px;
+    border-top-color: #00ff7f !important;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    background: #2a2424 !important;
+    border: 1px solid #00ff7f !important;
+}
+
+.dropdown-menu > li > a {
+    color: #00ff7f !important;
+    font-size: 16px !important;     /* reduced from 18px */
+    padding: 8px 14px !important;
+}
+
+/* Right-side user menu */
+.navbar-nav.navbar-right > li > a {
+    color: #00ff7f !important;
+    font-size: 17.5px !important;   /* matches main nav */
+    font-weight: 550 !important;
+}
+
+
+
+/* ============================================
+   RIGHT-SIDE USER MENU (admin admin)
+   ============================================ */
+
+.navbar-nav.navbar-right > li > a {
+    color: #00ff7f !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+
+
+
+/* ============================================
+   FORMS & BUTTONS
+   ============================================ */
+
+.btn {
+    background: #00ff7f !important;
+    color: #000 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    border: none !important;
+}
+
+.btn:hover {
+    background: #29ff96 !important;
+}
+
+
+
+/* ============================================
+   TABLES
+   ============================================ */
+
+table {
+    background: #2a2424 !important;
+    color: #ffffff !important;
+}
+
+table th {
+    background: #2a2424 !important;
+    color: #00ff7f !important;
+    font-size: 16px !important;
+}
+
+table td {
+    background: #2a2424 !important;
+    color: #ffffff !important;
+}
+
+
+
+/* ============================================
+   HOMEPAGE CUSTOM CONTENT (index.html)
+   ============================================ */
+
+.hero-section,
+.container,
+.content {
+    background: #2a2424 !important;
+    color: #ffffff !important;
+    text-align: center;
+}
+
+h1, h2, h3, h4 {
+    color: #ffffff !important;
+}
+
+a {
+    color: #00ff7f !important;
+}
+
+a:hover {
+    color: #29ff96 !important;
+}

@@ -1,0 +1,313 @@
+{% extends "appbuilder/base.html" %}
+
+{% block content %}
+<style>
+    .upload-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .upload-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .upload-header h1 {
+        color: #1DB954;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    .upload-header p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+    
+    .upload-box {
+        border: 3px dashed #1DB954;
+        border-radius: 8px;
+        padding: 60px 20px;
+        text-align: center;
+        background: #f8f8f8;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 20px;
+    }
+    
+    .upload-box:hover {
+        background: #f0f0f0;
+        border-color: #1ed760;
+    }
+    
+    .upload-box.dragover {
+        background: #e8f5e9;
+        border-color: #1DB954;
+    }
+    
+    .upload-icon {
+        font-size: 3rem;
+        color: #1DB954;
+        margin-bottom: 20px;
+    }
+    
+    .upload-text {
+        font-size: 1.2rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .upload-subtext {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .file-input {
+        display: none;
+    }
+    
+    .file-list {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f8f8f8;
+        border-radius: 4px;
+    }
+    
+    .file-item {
+        padding: 8px;
+        margin: 5px 0;
+        background: white;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .file-item-name {
+        color: #333;
+    }
+    
+    .file-item-size {
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    .remove-file {
+        color: #dc3545;
+        cursor: pointer;
+        font-size: 1.2rem;
+    }
+    
+    .upload-button {
+        background: #1DB954;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 20px;
+        width: 100%;
+    }
+    
+    .upload-button:hover {
+        background: #1ed760;
+    }
+    
+    .upload-button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+    
+    .instructions {
+        margin-top: 40px;
+        padding: 20px;
+        background: #f8f8f8;
+        border-radius: 8px;
+    }
+    
+    .instructions h3 {
+        color: #1DB954;
+        margin-bottom: 15px;
+    }
+    
+    .instructions ol {
+        padding-left: 20px;
+    }
+    
+    .instructions li {
+        margin: 10px 0;
+        line-height: 1.6;
+    }
+    
+    .instructions a {
+        color: #1DB954;
+        text-decoration: none;
+    }
+    
+    .instructions a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="upload-container">
+    <div class="upload-header">
+        <h1><i class="fa fa-spotify"></i> Upload Your Spotify Data</h1>
+        <p>Upload your Spotify streaming history JSON files to see your analytics</p>
+        
+        <div style="background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 20px 0; text-align: left; border-radius: 4px;">
+            <strong style="color: #1565c0;">ℹ️ Note:</strong> 
+            <span style="color: #333;">Uploading will clear all existing play logs and import fresh data from your Spotify files. Artists and songs will be kept (new ones will be added as needed).</span>
+        </div>
+    </div>
+    
+    <form id="uploadForm" method="POST" action="{{ url_for('UploadView.process_upload') }}" enctype="multipart/form-data">
+        <div class="upload-box" id="uploadBox">
+            <div class="upload-icon">
+                <i class="fa fa-cloud-upload"></i>
+            </div>
+            <div class="upload-text">
+                Drag and drop your JSON files here
+            </div>
+            <div class="upload-subtext">
+                or click to browse
+            </div>
+            <input type="file" 
+                   name="spotify_files" 
+                   id="fileInput" 
+                   class="file-input" 
+                   multiple 
+                   accept=".json">
+        </div>
+        
+        <div id="fileList" class="file-list" style="display: none;">
+            <h4>Selected Files:</h4>
+            <div id="fileItems"></div>
+        </div>
+        
+        <button type="submit" class="upload-button" id="uploadButton" disabled>
+            <i class="fa fa-upload"></i> Upload and Process
+        </button>
+    </form>
+    
+    <div class="instructions">
+        <h3><i class="fa fa-question-circle"></i> How to Get Your Spotify Data</h3>
+        <ol>
+            <li>Go to your <a href="https://www.spotify.com/account/privacy/" target="_blank">Spotify Privacy Settings</a></li>
+            <li>Scroll down to "Download your data"</li>
+            <li>Request your "Account data" or "Extended streaming history"</li>
+            <li>Wait for Spotify to email you (can take a few days)</li>
+            <li>Download the ZIP file from the email</li>
+            <li>Extract and upload the JSON files (StreamingHistory*.json)</li>
+        </ol>
+        
+        <p><strong>Note:</strong> We accept both standard and extended streaming history formats.</p>
+    </div>
+</div>
+
+<script>
+    const uploadBox = document.getElementById('uploadBox');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const fileItems = document.getElementById('fileItems');
+    const uploadButton = document.getElementById('uploadButton');
+    let selectedFiles = [];
+    
+    // Click to upload
+    uploadBox.addEventListener('click', () => {
+        fileInput.click();
+    });
+    
+    // Drag and drop
+    uploadBox.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadBox.classList.add('dragover');
+    });
+    
+    uploadBox.addEventListener('dragleave', () => {
+        uploadBox.classList.remove('dragover');
+    });
+    
+    uploadBox.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadBox.classList.remove('dragover');
+        
+        const files = Array.from(e.dataTransfer.files).filter(f => f.name.endsWith('.json'));
+        handleFiles(files);
+    });
+    
+    // File input change
+    fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        handleFiles(files);
+    });
+    
+    function handleFiles(files) {
+        selectedFiles = files;
+        
+        if (files.length > 0) {
+            fileList.style.display = 'block';
+            uploadButton.disabled = false;
+            
+            fileItems.innerHTML = '';
+            files.forEach((file, index) => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `
+                    <span class="file-item-name">
+                        <i class="fa fa-file-code"></i> ${file.name}
+                    </span>
+                    <span class="file-item-size">
+                        ${formatBytes(file.size)}
+                        <span class="remove-file" onclick="removeFile(${index})">
+                            <i class="fa fa-times-circle"></i>
+                        </span>
+                    </span>
+                `;
+                fileItems.appendChild(item);
+            });
+        } else {
+            fileList.style.display = 'none';
+            uploadButton.disabled = true;
+        }
+    }
+    
+    function removeFile(index) {
+        const dt = new DataTransfer();
+        selectedFiles.forEach((file, i) => {
+            if (i !== index) {
+                dt.items.add(file);
+            }
+        });
+        fileInput.files = dt.files;
+        handleFiles(Array.from(dt.files));
+    }
+    
+    function formatBytes(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+    }
+    
+    // Prevent accidental navigation away with unsaved files
+    window.addEventListener('beforeunload', (e) => {
+        if (selectedFiles.length > 0 && !uploadButton.disabled) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+    
+    // Show loading state on submit
+    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+        uploadButton.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+        uploadButton.disabled = true;
+    });
+</script>
+
+{% endblock %}
